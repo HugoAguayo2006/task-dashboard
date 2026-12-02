@@ -10,7 +10,7 @@ import { getTaskRepeat } from '../utils/recurrence'
 
 type RepeatPreset = 'none' | 'three-days' | 'weekly' | 'biweekly' | 'monthly' | 'custom'
 type DetailSaveResult = 'synced' | 'local'
-type DetailSaveStatus = 'idle' | 'saving' | DetailSaveResult | 'error'
+type DetailSaveStatus = 'idle' | 'saving' | 'error'
 
 type TaskModalProps = {
   defaultDueDate?: string
@@ -315,18 +315,18 @@ export function TaskModal({
     if (!task || task.source !== 'manual' || !detailListId || !hasDetailChanges) return
     setDetailSaveStatus('saving')
     try {
-      const result = await onSaveTaskDetails(task, {
+      await onSaveTaskDetails(task, {
         dueDate: detailDueDate,
         dueTime: detailDueTime,
         listId: detailListId,
         priority: detailPriority,
         reminders: remindersForTime(detailReminders, detailDueTime),
       })
-      setShowDetailTimePicker(false)
-      setDetailSaveStatus(result)
     } catch {
       setDetailSaveStatus('error')
+      return
     }
+    onClose()
   }
   const changeRepeatPreset = (preset: RepeatPreset) => {
     setRepeatPreset(preset)
@@ -574,11 +574,7 @@ export function TaskModal({
               <p className={`date-save-message ${detailSaveStatus}`} aria-live="polite">
                 {detailSaveStatus === 'saving'
                   ? 'Sincronizando los cambios con la nube...'
-                  : detailSaveStatus === 'synced'
-                    ? 'Cambios sincronizados en la nube.'
-                    : detailSaveStatus === 'local'
-                      ? 'Cambios guardados localmente. La nube no está disponible.'
-                      : 'No se pudieron guardar los cambios. Intenta de nuevo.'}
+                  : 'No se pudieron guardar los cambios. Intenta de nuevo.'}
               </p>
             ) : null}
             <div className="modal-actions">
