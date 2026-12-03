@@ -63,6 +63,16 @@ export function TaskCard({
                 ? task.externalCalendarName ?? 'Calendario'
                 : 'Manual'}
           </span>
+          {task.recurrenceId && task.recurrenceIndex ? (
+            <span
+              aria-label={task.recurrenceForever
+                ? `Repetición ${task.recurrenceIndex} de una serie continua`
+                : `Repetición ${task.recurrenceIndex} de ${task.recurrenceTotal ?? '?'}`}
+              className="task-recurrence-progress"
+            >
+              {task.recurrenceIndex}/{task.recurrenceForever ? '∞' : task.recurrenceTotal ?? '?'}
+            </span>
+          ) : null}
           {task.tags.map((tag) => (
             <span key={tag}>#{tag}</span>
           ))}
