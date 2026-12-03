@@ -97,9 +97,7 @@ export function TodayPage({
   const overdueTasks = isTomorrow
     ? []
     : visibleTasks.filter((task) => !task.completed && task.dueDate && task.dueDate < today)
-  const pendingTodayTasks = summaryTasks.filter((task) => !task.completed && task.dueDate === targetDate)
-  const completedTodayTasks = summaryTasks.filter((task) => task.completed && task.dueDate === targetDate)
-  const highPriorityTodayTasks = pendingTodayTasks.filter((task) => task.priority === 'high')
+  const highPriorityTodayTasks = pendingVisibleTodayTasks.filter((task) => task.priority === 'high')
 
   return (
     <section className="today-page">
@@ -172,19 +170,19 @@ export function TodayPage({
 
       <div className="today-summary-grid">
         <div>
-          <span>{countTasksOncePerRecurringSeries(pendingTodayTasks)}</span>
+          <span>{pendingVisibleTodayTasks.length}</span>
           <p>{isTomorrow ? 'Para mañana' : 'Para hoy'}</p>
         </div>
         <div>
-          <span>{countTasksOncePerRecurringSeries(highPriorityTodayTasks)}</span>
+          <span>{highPriorityTodayTasks.length}</span>
           <p>Alta prioridad</p>
         </div>
         <div>
-          <span>{summaryTasks.filter((task) => task.source === 'canvas' && task.dueDate === targetDate).length}</span>
+          <span>{todayTasks.filter((task) => task.source === 'canvas').length}</span>
           <p>Canvas {isTomorrow ? 'mañana' : 'hoy'}</p>
         </div>
         <div>
-          <span>{countTasksOncePerRecurringSeries(completedTodayTasks)}</span>
+          <span>{completedVisibleTodayTasks.length}</span>
           <p>Completadas {isTomorrow ? 'mañana' : 'hoy'}</p>
         </div>
       </div>
